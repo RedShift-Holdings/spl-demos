@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Atlantic Family Dentistry : Look C "Bold Modern" : LIGHT theme layer
+   Loads AFTER assets/site.css. site.css is the same file as the dark version
+   (C-bold-modern/assets/site.css), so the two looks stay easy to maintain:
+   change structure in site.css, change the light look here.
+   Everything light is scoped to <html data-theme="light">. Remove that
+   attribute (or use the footer switch) and the page is the dark version.
+   Palette comes from the AFD logo: navy + white base, sunshine gold, ocean blue.
+   ========================================================================== */
+
+/* ---------- Theme switch button (shared by both themes) ---------- */
+.footer-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.theme-toggle { background: none; border: 1.5px solid currentColor; color: inherit; padding: 8px 12px; border-radius: var(--radius); font-size: .8125rem; font-weight: 600; min-height: 36px; }
+.theme-toggle:hover { background: var(--accent); border-color: var(--accent); color: var(--navy-950); }
+
+/* ---------- Tokens ---------- */
+:root[data-theme="light"] {
+  --ink: #10233f;
+  --mist: #f6f3ec;            /* warm mist */
+  --tint: #edf2f9;            /* pale ocean tint: replaces the navy sections */
+  --line: #dfe3ea;
+  --line-strong: #b9c3d3;
+  --radius: 5px;
+  --focus: var(--accent-ink);
+  --numeral: var(--ocean);
+  --shadow-soft: 0 22px 44px -28px rgba(16, 35, 63, .28);
+  --shadow-lift: 0 26px 48px -26px rgba(16, 35, 63, .34);
+}
+/* Surfaces that are navy in the dark look are light here, so their "on dark" tokens flip. */
+[data-theme="light"] .topbar, [data-theme="light"] .site-header, [data-theme="light"] .mobile-menu, [data-theme="light"] .hero,
+[data-theme="light"] .choices, [data-theme="light"] .dark, [data-theme="light"] .cta, [data-theme="light"] .pcard,
+[data-theme="light"] .map, [data-theme="light"] .site-footer, [data-theme="light"] .doc-card {
+  --focus: var(--accent-ink); --numeral: var(--ocean); --on-dark-soft: var(--muted);
+}
+/* The few blocks that stay navy keep the on-dark tokens. */
+[data-theme="light"] .strip, [data-theme="light"] .media__tag, [data-theme="light"] .mobile-bar, [data-theme="light"] .choice--urgent {
+  --focus: var(--accent); --on-dark-soft: #c3cfe2;
+}
+
+/* ---------- Type: same scale, a little calmer ---------- */
+[data-theme="light"] .display { font-weight: 700; letter-spacing: -.03em; line-height: .98; }
+[data-theme="light"] .h2 { font-weight: 700; letter-spacing: -.025em; line-height: 1.04; }
+[data-theme="light"] .display em, [data-theme="light"] .h2 em,
+[data-theme="light"] .section:not(.dark) .h2 em { color: var(--accent-ink); }
+[data-theme="light"] .dark .eyebrow, [data-theme="light"] .hero .eyebrow { color: var(--accent-ink); }
+[data-theme="light"] .cta .eyebrow { color: var(--accent-ink) !important; }   /* beats the inline color in the markup */
+[data-theme="light"] .cta .lede { color: var(--muted) !important; }
+[data-theme="light"] .dark .ph-block { border-color: var(--line-strong); background: #fff; color: var(--muted); }
+
+/* ---------- Buttons ---------- */
+[data-theme="light"] .btn--accent { border-color: #dcab33; }
+[data-theme="light"] .btn--accent:hover { border-color: #dcab33; }
+[data-theme="light"] .btn--ghost { border-color: var(--ink); color: var(--ink); }
+[data-theme="light"] .btn--ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ---------- Open / closed badge ---------- */
+[data-theme="light"] .open-badge { color: var(--ink); }
+[data-theme="light"] .open-badge__detail { color: var(--muted); }
+[data-theme="light"] .open-badge.is-open .open-badge__dot { background: #1f8a4c; box-shadow: 0 0 0 4px rgba(31, 138, 76, .18); }
+[data-theme="light"] .open-badge.is-closed .open-badge__dot { background: var(--ocean); }
+[data-theme="light"] .open-badge--pill { background: #fff; border-color: var(--line-strong); backdrop-filter: none; }
+
+/* ---------- Header ---------- */
+[data-theme="light"] .topbar { background: var(--mist); color: var(--muted); border-bottom: 1px solid var(--line); }
+[data-theme="light"] .topbar a:hover { color: var(--ink); }
+[data-theme="light"] .site-header { background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: 0 10px 24px -22px rgba(16, 35, 63, .45); }
+/* (The no-wrap menu fix now lives in the shared site.css.) */
+@media (min-width: 1200px) { [data-theme="light"] .logo img { height: 60px; } }
+[data-theme="light"] .topbar__urgent { color: var(--accent-ink); }
+[data-theme="light"] .topbar__phone { color: var(--ink); }
+[data-theme="light"] .logo__text { color: var(--ink); }
+[data-theme="light"] .logo__text small { color: var(--muted); }
+[data-theme="light"] .nav a { color: var(--ink); }
+[data-theme="light"] .nav a:hover { border-bottom-color: var(--line-strong); }
+[data-theme="light"] .nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+[data-theme="light"] .menu-btn { border-color: var(--line-strong); }
+[data-theme="light"] .menu-btn:hover { border-color: var(--ink); }
+[data-theme="light"] .menu-btn__bars, [data-theme="light"] .menu-btn__bars::before, [data-theme="light"] .menu-btn__bars::after { background: var(--ink); }
+[data-theme="light"] .menu-btn[aria-expanded="true"] .menu-btn__bars { background: transparent; }
+
+[data-theme="light"] .mobile-menu { background: #fff; color: var(--ink); }
+[data-theme="light"] .mobile-menu__links a { border-bottom-color: var(--line); font-weight: 700; }
+[data-theme="light"] .mobile-menu__links a[aria-current="page"] { color: var(--accent-ink); }
+[data-theme="light"] .mobile-menu__links svg { color: var(--ocean); }
+[data-theme="light"] .mobile-menu__small { color: var(--muted); }
+[data-theme="light"] .mobile-menu__urgent { color: var(--accent-ink); }
+[data-theme="light"] .mobile-menu__urgent:hover { color: var(--navy-950); }
+
+/* ---------- Hero: photo full width behind, warm-mist gradient on the text side (structure is in site.css; only the veil color changes) ---------- */
+[data-theme="light"] .hero { --veil: 246, 243, 236; color: var(--ink); background: var(--mist); }
+/* Hero body copy sits over a veiled photo, so it is a step darker than the usual gray-blue (checked by sampling rendered pixels) */
+[data-theme="light"] .hero:not(.hero--plain) .lede { color: #3a4a63; }
+[data-theme="light"] .hero--plain { background: linear-gradient(135deg, var(--mist), var(--tint)); border-bottom: 1px solid var(--line); }
+[data-theme="light"] .hero__phone { color: var(--ink); }
+[data-theme="light"] .hero__phone:hover { color: var(--accent-ink); }
+[data-theme="light"] .hero__phone svg { color: var(--ocean); }
+[data-theme="light"] .media.is-missing::after, [data-theme="light"] .hero__media.is-missing::after { color: var(--muted); }
+
+/* ---------- Quick choices: white tiles, one navy "urgent" tile ---------- */
+[data-theme="light"] .choices__grid { background: var(--line); border: 1px solid var(--line); box-shadow: var(--shadow-lift); gap: 1px; }
+[data-theme="light"] .choice { background: #fff; color: var(--ink); }
+[data-theme="light"] .choice__k { color: var(--accent-ink); }
+[data-theme="light"] .choice__t { font-weight: 700; }
+[data-theme="light"] .choice__d { color: var(--muted); }
+[data-theme="light"] .choice__go { border-color: var(--line-strong); }
+[data-theme="light"] .choice--urgent { background: var(--navy-900); color: #fff; }
+[data-theme="light"] .choice--urgent .choice__k { color: var(--accent); }
+[data-theme="light"] .choice--urgent .choice__d { color: #c3cfe2; }
+[data-theme="light"] .choice--urgent .choice__go { border-color: rgba(255, 255, 255, .45); }
+[data-theme="light"] .choice:hover, [data-theme="light"] .choice:focus-visible { background: var(--accent); color: var(--navy-950); }
+[data-theme="light"] .choice:hover .choice__k, [data-theme="light"] .choice:hover .choice__d,
+[data-theme="light"] .choice:focus-visible .choice__k, [data-theme="light"] .choice:focus-visible .choice__d { color: var(--navy-950); }
+[data-theme="light"] .choice:hover .choice__go, [data-theme="light"] .choice:focus-visible .choice__go { border-color: var(--navy-950); }
+[data-theme="light"] .choice:focus-visible { outline-color: var(--navy-950); }
+
+/* ---------- Sections ---------- */
+[data-theme="light"] .section.dark { background: var(--tint); color: var(--ink); }
+[data-theme="light"] .section.dark.darker { background: var(--mist); }
+
+/* ---------- Steps ---------- */
+[data-theme="light"] .steps, [data-theme="light"] .visit__list, [data-theme="light"] .faq,
+[data-theme="light"] .prices, [data-theme="light"] .success dl { border-top-width: 2px; }
+[data-theme="light"] .dark .steps, [data-theme="light"] .dark .faq { border-top-color: var(--ink); }
+[data-theme="light"] .dark .step + .step { border-color: var(--line-strong); }
+[data-theme="light"] .step::before { font-weight: 800; }
+[data-theme="light"] .dark .step__time { color: var(--accent-ink); }
+[data-theme="light"] .dark .checks svg { color: var(--accent-ink); }
+
+/* ---------- The two doctors on Home ---------- */
+[data-theme="light"] .doc-card { background: #fff; color: var(--ink); border-color: var(--line); border-left-color: var(--ocean); box-shadow: var(--shadow-soft); }
+[data-theme="light"] .doc-card:hover, [data-theme="light"] .doc-card:focus-visible { background: #fff; border-left-color: var(--accent); box-shadow: var(--shadow-lift); }
+[data-theme="light"] .doc-card__k { color: var(--accent-ink); }
+[data-theme="light"] .doc-card__t { font-weight: 700; }
+[data-theme="light"] .doc-card__d, [data-theme="light"] .duo__note { color: var(--muted); }
+[data-theme="light"] .doctor { border-top: 3px solid var(--ocean); box-shadow: 0 14px 28px -26px rgba(16, 35, 63, .4); }
+[data-theme="light"] .doctor__name { font-weight: 700; }
+[data-theme="light"] .svc { border-top-width: 2px; }
+[data-theme="light"] .cta__credit { color: var(--muted); }
+
+/* ---------- Media ---------- */
+[data-theme="light"] .media { background: linear-gradient(135deg, #e3eaf5, #cbd7ea); }
+
+/* ---------- Photo cards: photo on top, text on white ---------- */
+[data-theme="light"] .pcard {
+  justify-content: flex-start; min-height: 0; padding: 244px 26px 26px; color: var(--ink);
+  background: linear-gradient(135deg, #e3eaf5, #cbd7ea) top / 100% 220px no-repeat, #fff;
+  border: 1px solid var(--line); box-shadow: var(--shadow-soft); transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+[data-theme="light"] .pcard img { inset: 0 0 auto 0; height: 220px; z-index: 0; transition: none; }
+[data-theme="light"] .pcard:hover img, [data-theme="light"] .pcard:focus-visible img { transform: none; }
+[data-theme="light"] .pcard::after { display: none; }
+[data-theme="light"] .pcard:hover, [data-theme="light"] .pcard:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
+[data-theme="light"] .pcard__k { color: var(--accent-ink); }
+[data-theme="light"] .pcard__t { font-weight: 700; }
+[data-theme="light"] .pcard__d { color: var(--muted); }
+[data-theme="light"] .pcard__go { margin-top: auto; }
+
+/* ---------- Tiles ---------- */
+[data-theme="light"] .tile { border-top: 3px solid var(--ocean); box-shadow: 0 14px 28px -26px rgba(16, 35, 63, .4); }
+[data-theme="light"] .tile:hover { border-top-color: var(--accent); }
+[data-theme="light"] .dark .tile { background: #fff; border-color: var(--line); border-top-color: var(--ocean); }
+[data-theme="light"] .dark .tile:hover { border-top-color: var(--accent); }
+[data-theme="light"] .dark .tile__n { color: var(--accent-ink); }
+
+/* ---------- Emergency strip: the one strong band. Navy, with the phone number in gold. ---------- */
+[data-theme="light"] .strip { background: var(--navy-900); color: #fff; }
+[data-theme="light"] .strip__k { color: var(--accent); }
+[data-theme="light"] .strip__pulse { background: var(--accent); animation-name: pulse-gold; }
+@keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(242, 193, 78, .55); } 100% { box-shadow: 0 0 0 14px rgba(242, 193, 78, 0); } }
+[data-theme="light"] .strip__t { font-weight: 700; }
+[data-theme="light"] .strip__d { color: #c3cfe2; }
+[data-theme="light"] .strip__phone { color: var(--accent); border-bottom-color: var(--accent); font-weight: 800; border-bottom-width: 5px; }
+[data-theme="light"] .strip__phone:hover { color: #fff; border-color: #fff; }
+[data-theme="light"] .strip__side small { color: #c3cfe2; }
+[data-theme="light"] .strip :focus-visible { outline-color: var(--accent); }
+
+/* ---------- Proof placeholders ---------- */
+[data-theme="light"] .proof__card { border-color: var(--line-strong); background: #fff; }
+[data-theme="light"] .proof__q { color: var(--ocean); }
+[data-theme="light"] .proof__line { background: rgba(16, 35, 63, .09); }
+
+/* ---------- Visit / map panel: light wash over the photo ---------- */
+[data-theme="light"] .map { color: var(--ink); background: linear-gradient(135deg, #e3eaf5, #cbd7ea); border: 1px solid var(--line); }
+[data-theme="light"] .map::after { background: linear-gradient(0deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .93) 52%, rgba(255, 255, 255, 0) 86%); }
+
+/* ---------- Final CTA: light wash, navy text ---------- */
+[data-theme="light"] .cta { color: var(--ink); background: var(--mist); }
+[data-theme="light"] .cta::after { background: linear-gradient(90deg, rgba(246, 243, 236, .96) 0%, rgba(246, 243, 236, .93) 55%, rgba(246, 243, 236, .5) 100%); }
+@media (max-width: 899px) { [data-theme="light"] .cta::after { background: rgba(246, 243, 236, .92); } }
+
+/* ---------- FAQ ---------- */
+[data-theme="light"] .dark .faq__item { border-bottom-color: var(--line-strong); }
+[data-theme="light"] .dark .faq__btn:hover { color: var(--accent-ink); }
+
+/* ---------- Notice ---------- */
+[data-theme="light"] .notice { border: 1px solid var(--line-strong); border-left: 8px solid var(--navy-900); box-shadow: var(--shadow-soft); }
+
+/* ---------- Form and rail ---------- */
+[data-theme="light"] .form-card { border: 1px solid var(--line); border-top: 6px solid var(--accent); box-shadow: var(--shadow-soft); }
+[data-theme="light"] .rail-card { border-color: var(--line); background: #fff; }
+[data-theme="light"] .rail-card .visit__big { color: var(--ink); }
+[data-theme="light"] .rail-card .visit__big:hover { color: var(--accent-ink); }
+[data-theme="light"] .rail-card .hours tr.is-today th, [data-theme="light"] .rail-card .hours tr.is-today td { color: var(--ink); }
+
+/* ---------- Footer ---------- */
+[data-theme="light"] .site-footer { background: var(--mist); color: var(--muted); border-top: 1px solid var(--line); }
+[data-theme="light"] .site-footer h2 { color: var(--ink); }
+[data-theme="light"] .site-footer a:hover { color: var(--ink); }
+[data-theme="light"] .footer-bottom { border-top-color: var(--line-strong); }
+[data-theme="light"] .ph-toggle { border-color: var(--muted); color: var(--muted); }
+[data-theme="light"] .ph-toggle:hover, [data-theme="light"] .ph-toggle[aria-pressed="true"] { color: var(--navy-950); }
+
+/* ---------- Sticky phone bar: stays navy + gold so it is always easy to hit ---------- */
+@media (max-width: 767px) {
+  [data-theme="light"] .mobile-bar { box-shadow: 0 -8px 24px rgba(16, 35, 63, .18); }
+}
+
+/* Placeholder tags: full strength so the small label keeps AA contrast on the tinted panels */
+[data-theme="light"] .ph-note { opacity: 1; }
