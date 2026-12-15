@@ -69,6 +69,18 @@
   paintStatus();
   setInterval(paintStatus, 60000);
 
+  /* ---- Reveal on scroll: gentle fade-up. Skipped for reduced motion, no IntersectionObserver, and automated screenshots. ---- */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!els.length || reduce || !('IntersectionObserver' in window) || navigator.webdriver) return;
+    document.documentElement.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
   /* ---- Header shadow ---- */
   var header = document.querySelector('.header');
   function onScroll() { if (header) header.classList.toggle('is-stuck', window.scrollY > 8); }

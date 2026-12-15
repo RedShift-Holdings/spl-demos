@@ -1,23 +1,30 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-theme="light">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Patient Portal | Atlantic Family Dentistry, New Smyrna Beach</title>
 <meta name="description" content="Patient forms, bill pay, payment methods and insurance information for Atlantic Family Dentistry in New Smyrna Beach, Florida.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a1a33">
+<meta name="theme-color" content="#ffffff">
 <meta name="format-detection" content="telephone=no">
 <!-- PROTOTYPE: private owner preview for Atlantic Family Dentistry. Not a live site. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" imagesrcset="https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1024 1024w, https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w, https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2200 2200w" imagesizes="(min-width: 900px) 50vw, 100vw" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="assets/site.css">
+<!-- ONE concept, two tones: site.css is the dark tone, theme-light.css layers the light tone on [data-theme="light"]. -->
+<link rel="stylesheet" href="assets/theme-light.css">
 <script src="assets/site.js" defer></script>
+<script src="assets/theme.js" defer></script>
+<script>/* pick the tone before first paint: saved choice, else the device preference, else light */(function(){var t=null;try{t=localStorage.getItem("afd-tone")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 </head>
-<body><div style="background:#1E2C52;color:#fff;font:600 13px/1.4 Arial,sans-serif;padding:8px 14px;text-align:center">Design demo, not a real website. Built in a few hours to show a direction. Photos and wording are placeholders.</div>
+<body>
 <a class="skip" href="#main">Skip to main content</a>
+<div class="demo-bar" role="region" aria-label="Design demo notice"><p><b>Design demo</b>, not a real website. Some photos and details are placeholders.</p><button type="button" class="demo-toggle" aria-label="Dark theme" aria-pressed="false" title="Switch to dark"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-1-.9A10 10 0 1 0 21.300 15.600a.75.75 0 0 0-.9-1z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></g></svg></button></div>
 
 <!-- HEADER: stands in for the site theme chrome (Launch nav-standard / theme header). -->
 <div class="topbar">
@@ -35,7 +42,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Atlantic Family Dentistry, home">
-      <img src="assets/afd-logo-white.png" alt="Atlantic Family Dentistry" width="304" height="81" referrerpolicy="no-referrer">
+      <img src="assets/afd-logo-for-light-backgrounds.svg" alt="Atlantic Family Dentistry" width="304" height="81" referrerpolicy="no-referrer">
     </a>
     <nav class="nav" aria-label="Main">
       <ul><li><a href="index.html#services">Services</a></li><li><a href="new-patients.html">New Patients</a></li><li><a href="doctors-and-team.html">Our Team</a></li><li><a href="patient-portal-billing.html" aria-current="page">Patient Portal</a></li><li><a href="index.html#contact">Contact</a></li></ul>
@@ -65,17 +72,17 @@
 <main id="main">
 
 <!-- Launch: g-hero (layout full: photo behind, side gradient overlay) -->
-<section class="hero hero--compact hero--flush hero--plain" data-launch="g-hero" data-ssla-section="g-hero" aria-labelledby="page-title">
-  
+<section class="hero hero--compact hero--flush" data-launch="g-hero" data-ssla-section="g-hero" aria-labelledby="page-title">
+  <div class="hero__media" style="--w:62%;--mask:linear-gradient(90deg,transparent 0,#000 22%);--pos:50% 22%;--fade-a:42%;--fade-b:62%;--m-pos:80% 20%" data-media data-fallback-label="Photo did not load"><img src="https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" srcset="https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1024 1024w, https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w, https://images.pexels.com/photos/9052448/pexels-photo-9052448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2200 2200w" sizes="100vw" alt="A smiling woman using a laptop at home" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"></div>
   <div class="wrap hero__inner">
     <p class="eyebrow">Patient portal</p>
     <h1 class="display" id="page-title">Forms, payments <em>and insurance.</em></h1>
-    <p class="lede">The quick tasks in one place: get your forms done ahead of time, pay a bill, and see how payment and insurance work here.</p>
+    <p class="lede">Forms, bill pay and insurance, in one place.</p>
     
     <div class="btn-row"><a class="btn btn--accent btn--lg" href="#pay">Pay a bill</a><a class="btn btn--ghost btn--lg" href="tel:+13864262191"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02L6.6 10.8z"/></svg>Call (386) 426-2191</a></div>
     <div class="hero__meta"><span class="open-badge open-badge--pill" data-open-badge></span></div>
   </div>
-  
+  <span class="hero__credit">Stock photo: replace with the practice's own. SHVETS production / Pexels</span>
 </section>
 
 <!-- Launch: g-cards (3 cards) : portal, forms, pay -->
@@ -99,11 +106,11 @@
     <div class="section__head">
       <p class="eyebrow">Payment and insurance</p>
       <h2 class="h2" id="money-h">Clear about cost, <em>before we start.</em></h2>
-      <p class="lede"><span class="ph-note">From the current website</span> These details come from the Payment Information page at atlanticdental.net, for the practice to confirm.</p>
+      <p class="lede"><span class="ph-note">From the current website</span> From atlanticdental.net, for the practice to confirm.</p>
     </div>
     <div class="tiles tiles--2">
       <div class="tile reveal"><p class="tile__n">WAYS TO PAY</p><h3 class="h3">Payment methods</h3><p>The office accepts cash, check and major credit cards, including MasterCard, Visa, Discover and American Express.</p><p>Third-party financing through CareCredit is available for qualified applicants.</p></div>
-      <div class="tile reveal"><p class="tile__n">INSURANCE</p><h3 class="h3">Dental insurance</h3><p>As a courtesy, the office files claims electronically, accepts assignment of benefits, and helps you get the most from your coverage.</p><p>Call with your plan details and we will check for you. <span class="ph-note">Accepted plans to be confirmed</span></p></div>
+      <div class="tile reveal"><p class="tile__n">INSURANCE</p><h3 class="h3">Dental insurance</h3><p>The office files claims for you and helps you get the most from your coverage.</p><p>Call with your plan details and we will check for you. <span class="ph-note">Accepted plans to be confirmed</span></p></div>
     </div>
   </div>
 </section>
@@ -114,7 +121,7 @@
     <div class="section__head">
       <p class="eyebrow">Good to know</p>
       <h2 class="h2" id="bfaq-h">Billing <em>questions.</em></h2>
-      <p class="lede">Short, straight answers. If yours is not here, call and ask.</p>
+      <p class="lede">If yours is not here, call and ask.</p>
     </div>
     <div class="faq">
         <div class="faq__item">
@@ -158,8 +165,8 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="index.html" aria-label="Atlantic Family Dentistry, home"><img src="assets/afd-logo-white.png" alt="Atlantic Family Dentistry" width="304" height="81" loading="lazy" referrerpolicy="no-referrer"></a>
-        <p>Family-focused dental care in New Smyrna Beach, Florida, with Dr. Steven Mitchell and Dr. Tony Yassa.</p>
+        <a class="logo" href="index.html" aria-label="Atlantic Family Dentistry, home"><img src="assets/afd-logo-for-light-backgrounds.svg" alt="Atlantic Family Dentistry" width="304" height="81" loading="lazy" referrerpolicy="no-referrer"></a>
+        <p>Family-focused dental care in New Smyrna Beach.</p>
         <a class="btn btn--accent" href="new-patients.html#book">Book a visit</a>
       </div>
       <div>
@@ -187,13 +194,14 @@
           <li>611 S. Dixie Freeway<br>New Smyrna Beach, FL 32168</li>
           <li><a href="tel:+13864262191">(386) 426-2191</a></li>
           <li><a href="index.html#contact">Hours and directions</a></li>
+          <li class="footer-mapli"><a class="mapcard__link mapcard__link--sm" href="https://www.google.com/maps/search/?api=1&amp;query=611+S+Dixie+Freeway+New+Smyrna+Beach+FL+32168" target="_blank" rel="noopener noreferrer" aria-label="Get directions to 611 S. Dixie Freeway (opens Google Maps)"><img src="assets/map-afd.png" width="1200" height="700" alt="" loading="lazy" decoding="async"><span class="mapcard__pin" aria-hidden="true"><svg viewBox="0 0 36 48" width="36" height="48"><path d="M18 1C8.6 1 1 8.5 1 17.8 1 30.4 18 47 18 47s17-16.6 17-29.2C35 8.5 27.4 1 18 1z" fill="#F2C14E" stroke="#0B1B3A" stroke-width="2"/><circle cx="18" cy="18" r="6.5" fill="#0B1B3A"/></svg></span></a><span class="mapcard__attr">Map data © OpenStreetMap contributors</span></li>
           <li><a href="new-patients.html#book">Request an appointment</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Atlantic Family Dentistry. Design preview: reviews, prices, links and some policies are placeholders. Invisalign is a registered trademark of Align Technology, Inc.</span>
-      <button class="ph-toggle" type="button" aria-pressed="false">Highlight placeholders</button>
+      <span class="footer-tools"><button class="ph-toggle" type="button" aria-pressed="false">Highlight placeholders</button></span>
     </div>
   </div>
 </footer>

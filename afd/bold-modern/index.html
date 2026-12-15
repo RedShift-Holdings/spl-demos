@@ -12,16 +12,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" imagesrcset="https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=1024&amp;q=70 1024w, https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=2200&amp;q=70 2200w" imagesizes="(min-width: 900px) 50vw, 100vw" referrerpolicy="no-referrer">
+<link rel="preload" as="image" href="https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" imagesrcset="https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1024 1024w, https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w, https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2200 2200w" imagesizes="(min-width: 900px) 50vw, 100vw" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="assets/site.css">
-<!-- LIGHT version: site.css is identical to the dark version; theme-light.css is the only difference. -->
+<!-- ONE concept, two tones: site.css is the dark tone, theme-light.css layers the light tone on [data-theme="light"]. -->
 <link rel="stylesheet" href="assets/theme-light.css">
 <script src="assets/site.js" defer></script>
 <script src="assets/theme.js" defer></script>
+<script>/* pick the tone before first paint: saved choice, else the device preference, else light */(function(){var t=null;try{t=localStorage.getItem("afd-tone")}catch(e){}if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 </head>
-<body><div style="background:#1E2C52;color:#fff;font:600 13px/1.4 Arial,sans-serif;padding:8px 14px;text-align:center">Design demo, not a real website. Built in a few hours to show a direction. Photos and wording are placeholders.</div>
+<body>
 <a class="skip" href="#main">Skip to main content</a>
+<div class="demo-bar" role="region" aria-label="Design demo notice"><p><b>Design demo</b>, not a real website. Some photos and details are placeholders.</p><button type="button" class="demo-toggle" aria-label="Dark theme" aria-pressed="false" title="Switch to dark"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-1-.9A10 10 0 1 0 21.300 15.600a.75.75 0 0 0-.9-1z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></g></svg></button></div>
 
 <!-- HEADER: stands in for the site theme chrome (Launch nav-standard / theme header). -->
 <div class="topbar">
@@ -70,16 +73,16 @@
 
 <!-- Launch: g-hero (layout full: photo behind, side gradient overlay) -->
 <section class="hero " data-launch="g-hero" data-ssla-section="g-hero" aria-labelledby="page-title">
-  <div class="hero__media" style="--w:74%;--mask:linear-gradient(90deg,transparent 0,#000 28%);--pos:50% 100%;--zoom:1.4;--origin:25% 100%;--m-pos:55% 100%;--m-zoom:1.6;--m-origin:55% 100%" data-media data-fallback-label="Photo did not load"><img src="https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" srcset="https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=1024&amp;q=70 1024w, https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1462902196181-bf933086acfe?auto=format&amp;fit=crop&amp;w=2200&amp;q=70 2200w" sizes="100vw" alt="A family of four outdoors" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"></div>
+  <div class="hero__media" style="--w:66%;--flip:-1;--mask:linear-gradient(270deg,transparent 0,#000 22%);--pos:12% 45%;--fade-a:44%;--fade-b:62%;--m-pos:25% 22%" data-media data-fallback-label="Photo did not load"><img src="https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" srcset="https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1024 1024w, https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w, https://images.pexels.com/photos/7669125/pexels-photo-7669125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2200 2200w" sizes="100vw" alt="A family of four walking across a sunny park lawn" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"></div>
   <div class="wrap hero__inner">
     <p class="eyebrow">Atlantic Family Dentistry · New Smyrna Beach, FL</p>
     <h1 class="display" id="page-title"><span class="nowrap">Family-Focused</span> <em>Dental Care.</em></h1>
-    <p class="lede">Gentle, thorough dentistry for every age, from a child's first checkup to a grandparent's smile. Two dentists and one friendly team, right here in New Smyrna Beach.</p>
+    <p class="lede">Gentle care for every age, from two dentists and one friendly team in New Smyrna Beach.</p>
     
     <div class="btn-row"><a class="btn btn--accent btn--lg" href="new-patients.html#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Book a visit</a><a class="btn btn--ghost btn--lg" href="tel:+13864262191"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02L6.6 10.8z"/></svg>Call (386) 426-2191</a></div>
     <div class="hero__meta"><span class="open-badge open-badge--pill" data-open-badge></span></div>
   </div>
-  <span class="hero__credit">Stock photo: replace with the practice's own. Cassidy Dickens / Unsplash</span>
+  <span class="hero__credit">Stock photo: replace with the practice's own. Kampus Production / Pexels</span>
 </section>
 
 <!-- Launch: g-cards (4 cards, tone dark) : quick choices -->
@@ -102,11 +105,11 @@
       <div class="section__head" style="margin:0">
         <p class="eyebrow">How it works</p>
         <h2 class="h2" id="visit-steps-h">Your visit in <em>3 steps.</em></h2>
-        <p class="lede">No runaround. You always know what happens next and nothing starts until you say yes.</p>
+        <p class="lede">You always know what happens next.</p>
       </div>
       <a class="arrow-link" href="new-patients.html">New patient guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-    <ol class="steps"><li class="step reveal"><p class="step__time">Step one · about a minute</p><h3 class="h3">Tell us what you need</h3><p>Request a time online or call. Share what is going on and when works for you.</p></li><li class="step reveal"><p class="step__time">Step two · your visit</p><h3 class="h3">Come in and get answers</h3><p>We look, we listen, and we explain what we see in plain English.</p></li><li class="step reveal"><p class="step__time">Step three · your call</p><h3 class="h3">Choose your plan</h3><p>You get clear options and costs up front. You decide what happens next.</p></li></ol>
+    <ol class="steps"><li class="step reveal"><p class="step__time">Step one · about a minute</p><h3 class="h3">Tell us what you need</h3><p>Request a time online or call.</p></li><li class="step reveal"><p class="step__time">Step two · your visit</p><h3 class="h3">Come in and get answers</h3><p>We look, listen and explain in plain English.</p></li><li class="step reveal"><p class="step__time">Step three · your call</p><h3 class="h3">Choose your plan</h3><p>Clear options and costs up front. You decide.</p></li></ol>
   </div>
 </section>
 
@@ -116,13 +119,13 @@
     <div class="duo__head">
       <p class="eyebrow">Your dentists</p>
       <h2 class="h2" id="dr-h">Two dentists. <em>One local team.</em></h2>
-      <p class="lede">Dr. Steven Mitchell and Dr. Tony Yassa care for patients of all ages at Atlantic Family Dentistry in New Smyrna Beach.</p>
+      <p class="lede">Dr. Steven Mitchell and Dr. Tony Yassa care for patients of all ages.</p>
       <a class="arrow-link" href="doctors-and-team.html">Meet our team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="duo__cards">
-      <a class="doc-card reveal" href="doctors-and-team.html#dr-mitchell"><span class="doc-card__k">Dentist</span><span class="doc-card__t">Dr. Steven Mitchell</span><span class="doc-card__d">Practicing dentistry since 1996, with advanced training in dental sedation and implant placement.</span><span class="doc-card__go">About Dr. Mitchell</span></a>
-      <a class="doc-card reveal" href="doctors-and-team.html#dr-yassa"><span class="doc-card__k">Dentist</span><span class="doc-card__t">Dr. Tony Yassa</span><span class="doc-card__d">A New Smyrna Beach area resident for most of his life, with dental training at Boston University.</span><span class="doc-card__go">About Dr. Yassa</span></a>
-      <p class="duo__note"><span class="ph-note">From the current website</span> Doctor details are summarized from atlanticdental.net, for the doctors to review.</p>
+      <a class="doc-card reveal" href="doctors-and-team.html#dr-mitchell"><span class="doc-card__k">Dentist</span><span class="doc-card__t">Dr. Steven Mitchell</span><span class="doc-card__d">Practicing since 1996. Advanced training in sedation and implants.</span><span class="doc-card__go">About Dr. Mitchell</span></a>
+      <a class="doc-card reveal" href="doctors-and-team.html#dr-yassa"><span class="doc-card__k">Dentist</span><span class="doc-card__t">Dr. Tony Yassa</span><span class="doc-card__d">A longtime local, trained at Boston University.</span><span class="doc-card__go">About Dr. Yassa</span></a>
+      <p class="duo__note"><span class="ph-note">From the current website</span> For the doctors to review.</p>
     </div>
   </div>
 </section>
@@ -133,17 +136,17 @@
     <div class="section__head">
       <p class="eyebrow">Services</p>
       <h2 class="h2" id="care-h">Dental care for <em>every age.</em></h2>
-      <p class="lede">Checkups and cleanings, emergency visits, clear aligners, implants and more, all in one New Smyrna Beach office.</p>
+      <p class="lede">Checkups, emergencies, clear aligners, implants and more, in one office.</p>
     </div>
     <div class="cards">
-      <a class="pcard reveal" href="emergency-dentist.html" data-media><img src="https://images.unsplash.com/photo-1602932213623-cc17e9541bb4?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" srcset="https://images.unsplash.com/photo-1602932213623-cc17e9541bb4?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1602932213623-cc17e9541bb4?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1602932213623-cc17e9541bb4?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(min-width: 960px) 33vw, 100vw" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pcard__k">Dental emergency?</span><span class="pcard__t">Emergency dentist</span><span class="pcard__d">In pain or broke a tooth? Call first and we will tell you what to do next.</span><span class="pcard__go">Get help now</span></a>
-      <a class="pcard reveal" href="invisalign.html" data-media><img style="object-position:70% 30%" src="assets/photo-placeholder.svg" alt="" loading="lazy" decoding="async"><span class="pcard__k">Clear aligners</span><span class="pcard__t">Invisalign</span><span class="pcard__d">Straighten your teeth with clear, removable aligners.</span><span class="pcard__go">See how it works</span></a>
-      <a class="pcard reveal" href="new-patients.html?reason=implants#book" data-media><img src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" srcset="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w, https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(min-width: 960px) 33vw, 100vw" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pcard__k">Replace a tooth</span><span class="pcard__t">Dental implants</span><span class="pcard__d">Ask about your options at a consultation. Full page planned.</span><span class="pcard__go">Request a consultation</span></a>
+      <a class="pcard reveal" href="emergency-dentist.html" data-media><img src="https://images.pexels.com/photos/8727358/pexels-photo-8727358.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" srcset="https://images.pexels.com/photos/8727358/pexels-photo-8727358.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/8727358/pexels-photo-8727358.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w, https://images.pexels.com/photos/8727358/pexels-photo-8727358.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w" sizes="(min-width: 960px) 33vw, 100vw" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pcard__k">Dental emergency?</span><span class="pcard__t">Emergency dentist</span><span class="pcard__d">In pain or broke a tooth? Call first.</span><span class="pcard__go">Get help now</span></a>
+      <a class="pcard reveal" href="invisalign.html" data-media><img src="https://images.pexels.com/photos/11887613/pexels-photo-11887613.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" srcset="https://images.pexels.com/photos/11887613/pexels-photo-11887613.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/11887613/pexels-photo-11887613.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w, https://images.pexels.com/photos/11887613/pexels-photo-11887613.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w" sizes="(min-width: 960px) 33vw, 100vw" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pcard__k">Clear aligners</span><span class="pcard__t">Invisalign</span><span class="pcard__d">Clear, removable aligners.</span><span class="pcard__go">See how it works</span></a>
+      <a class="pcard reveal" href="new-patients.html?reason=implants#book" data-media><img src="https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" srcset="https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480 480w, https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w, https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w" sizes="(min-width: 960px) 33vw, 100vw" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pcard__k">Replace a tooth</span><span class="pcard__t">Dental implants</span><span class="pcard__d">Ask about your options at a consultation.</span><span class="pcard__go">Request a consultation</span></a>
     </div>
     <div class="svc">
       <h3 class="h3">Everything we do</h3>
       <ul class="svc__list"><li>General dentistry</li><li>Comprehensive exams</li><li>Dental hygiene</li><li>Children's dentistry</li><li>Sealants</li><li>Whitening</li><li>Cosmetic dentistry</li><li>Restorative dentistry</li><li>Same-day treatment</li><li>Emergency care</li><li>Root canal therapy</li><li>Oral surgery</li><li>Dentures</li><li>Implant placement and implant-retained teeth</li><li>Sedation dentistry</li><li>Invisalign clear aligners</li><li>Patient comfort and technology</li></ul>
-      <p class="svc__note"><span class="ph-note">From the current website</span> Service names come from the menu at atlanticdental.net. Each one can become its own page. <span class="ph-note">Stock photos</span> The three photos above are stand-ins, to be replaced with the practice's own.</p>
+      <p class="svc__note"><span class="ph-note">From the current website</span> Service names are from atlanticdental.net. <span class="ph-note">Stock photos</span> The photos above are stand-ins.</p>
     </div>
   </div>
 </section>
@@ -169,7 +172,7 @@
     <div class="section__head">
       <p class="eyebrow">In their words</p>
       <h2 class="h2" id="proof-h">What patients <em>say.</em></h2>
-      <p class="lede"><span class="ph-note">Placeholder</span> Real patient reviews go here, with each patient's permission. The current website already shows patient testimonials that can be carried over. No reviews, ratings or counts have been invented for this preview.</p>
+      <p class="lede"><span class="ph-note">Placeholder</span> Real patient reviews go here, with permission. None were invented for this preview.</p>
     </div>
     <div class="proof" aria-hidden="true">
       <div class="proof__card"><div class="proof__q">&ldquo;</div><div class="proof__line"></div><div class="proof__line"></div><div class="proof__line"></div><p class="proof__who">Patient review goes here</p></div>
@@ -194,10 +197,13 @@
         <div class="visit__row"><dt>Hours</dt><dd><span class="open-badge open-badge--light" data-open-badge></span><table class="hours" data-hours-table><caption>Hours may vary. Please call to confirm.</caption></table></dd></div>
         <div class="visit__row"><dt>Online</dt><dd><a href="new-patients.html#book">Request an appointment</a> · <a href="patient-portal-billing.html">Patient portal</a></dd></div>
       </dl>
-      <div class="map map--plain">
-        <p class="ph-note">Map goes here</p>
-        <p class="h3">611 S. Dixie Freeway, New Smyrna Beach</p>
-        <a class="btn btn--accent" href="https://www.google.com/maps/search/?api=1&amp;query=611+S+Dixie+Freeway+New+Smyrna+Beach+FL+32168" target="_blank" rel="noopener noreferrer">Get directions</a>
+      <div class="mapcard">
+        <a class="mapcard__link" href="https://www.google.com/maps/search/?api=1&amp;query=611+S+Dixie+Freeway+New+Smyrna+Beach+FL+32168" target="_blank" rel="noopener noreferrer" aria-label="Get directions to 611 S. Dixie Freeway (opens Google Maps)">
+          <img src="assets/map-afd.png" width="1200" height="700" alt="Street map of the area around 611 S. Dixie Freeway in New Smyrna Beach" loading="lazy" decoding="async">
+          <span class="mapcard__pin" aria-hidden="true"><svg viewBox="0 0 36 48" width="36" height="48"><path d="M18 1C8.6 1 1 8.5 1 17.8 1 30.4 18 47 18 47s17-16.6 17-29.2C35 8.5 27.4 1 18 1z" fill="#F2C14E" stroke="#0B1B3A" stroke-width="2"/><circle cx="18" cy="18" r="6.5" fill="#0B1B3A"/></svg></span>
+          <span class="mapcard__label"><b>611 S. Dixie Freeway</b><span>Get directions</span></span>
+        </a>
+        <p class="mapcard__attr">Map data © OpenStreetMap contributors</p>
       </div>
     </div>
   </div>
@@ -205,13 +211,13 @@
 
 <!-- Launch: g-cta (tone dark, with background) -->
 <section class="cta" data-launch="g-cta" data-ssla-section="g-cta" data-media>
-  <img style="object-position:50% 60%" class="cta__bg" src="https://images.unsplash.com/photo-1772306096779-e0e4908b25ef?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" srcset="https://images.unsplash.com/photo-1772306096779-e0e4908b25ef?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1772306096779-e0e4908b25ef?auto=format&amp;fit=crop&amp;w=1024&amp;q=70 1024w, https://images.unsplash.com/photo-1772306096779-e0e4908b25ef?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1772306096779-e0e4908b25ef?auto=format&amp;fit=crop&amp;w=2200&amp;q=70 2200w" sizes="100vw" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img style="object-position:50% 30%" class="cta__bg" src="https://images.pexels.com/photos/8209894/pexels-photo-8209894.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" srcset="https://images.pexels.com/photos/8209894/pexels-photo-8209894.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w, https://images.pexels.com/photos/8209894/pexels-photo-8209894.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1024 1024w, https://images.pexels.com/photos/8209894/pexels-photo-8209894.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w, https://images.pexels.com/photos/8209894/pexels-photo-8209894.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2200 2200w" sizes="100vw" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--accent)">Ready when you are</p>
     <h2 class="display">Let's get your family <em>on the schedule.</em></h2>
-    <p class="lede" style="color:var(--on-dark-soft)">Request a time online in about a minute, or call and talk it through.</p>
+    <p class="lede" style="color:var(--on-dark-soft)">Request a time online, or call.</p>
     <div class="btn-row"><a class="btn btn--accent btn--lg" href="new-patients.html#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Book a visit</a><a class="btn btn--ghost btn--lg" href="tel:+13864262191"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02L6.6 10.8z"/></svg>Call (386) 426-2191</a></div>
-    <p class="cta__credit">Stock photo: replace with the practice's own. Niko Samik / Unsplash</p>
+    <p class="cta__credit">Stock photo: replace with the practice's own. RDNE Stock project / Pexels</p>
   </div>
 </section>
 </main>
@@ -222,7 +228,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="index.html" aria-label="Atlantic Family Dentistry, home"><img src="assets/afd-logo-for-light-backgrounds.svg" alt="Atlantic Family Dentistry" width="304" height="81" loading="lazy" referrerpolicy="no-referrer"></a>
-        <p>Family-focused dental care in New Smyrna Beach, Florida, with Dr. Steven Mitchell and Dr. Tony Yassa.</p>
+        <p>Family-focused dental care in New Smyrna Beach.</p>
         <a class="btn btn--accent" href="new-patients.html#book">Book a visit</a>
       </div>
       <div>
@@ -250,13 +256,14 @@
           <li>611 S. Dixie Freeway<br>New Smyrna Beach, FL 32168</li>
           <li><a href="tel:+13864262191">(386) 426-2191</a></li>
           <li><a href="index.html#contact">Hours and directions</a></li>
+          <li class="footer-mapli"><a class="mapcard__link mapcard__link--sm" href="https://www.google.com/maps/search/?api=1&amp;query=611+S+Dixie+Freeway+New+Smyrna+Beach+FL+32168" target="_blank" rel="noopener noreferrer" aria-label="Get directions to 611 S. Dixie Freeway (opens Google Maps)"><img src="assets/map-afd.png" width="1200" height="700" alt="" loading="lazy" decoding="async"><span class="mapcard__pin" aria-hidden="true"><svg viewBox="0 0 36 48" width="36" height="48"><path d="M18 1C8.6 1 1 8.5 1 17.8 1 30.4 18 47 18 47s17-16.6 17-29.2C35 8.5 27.4 1 18 1z" fill="#F2C14E" stroke="#0B1B3A" stroke-width="2"/><circle cx="18" cy="18" r="6.5" fill="#0B1B3A"/></svg></span></a><span class="mapcard__attr">Map data © OpenStreetMap contributors</span></li>
           <li><a href="new-patients.html#book">Request an appointment</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Atlantic Family Dentistry. Design preview: reviews, prices, links and some policies are placeholders. Invisalign is a registered trademark of Align Technology, Inc.</span>
-      <span class="footer-tools"><button class="ph-toggle" type="button" aria-pressed="false">Highlight placeholders</button><button class="theme-toggle" type="button" aria-pressed="false">Switch to dark version</button></span>
+      <span class="footer-tools"><button class="ph-toggle" type="button" aria-pressed="false">Highlight placeholders</button></span>
     </div>
   </div>
 </footer>

@@ -5,5 +5,4 @@ Design demos built to show a direction. They are not real websites. Photos and w
 ## Atlantic Family Dentistry samples
 
 - [Family-Focused](afd/family-focused/index.html)
-- [Bold Modern, light](afd/bold-modern-light/index.html)
-- [Bold Modern, dark](afd/bold-modern-dark/index.html)
+- [Bold Modern (light and dark switch)](afd/bold-modern/index.html)
